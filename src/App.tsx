@@ -438,7 +438,7 @@ function App() {
                 <div className="cert-card reveal" key={cert}><span>{cert}</span></div>
               ))}
             </div>
-            <ExternalLinkIcon href="https://github.com/sudha-koppineedi/Certs" className="primary-button">View All Certificates</ExternalLinkIcon>
+            <ExternalLinkIcon href="https://github.com/sudha-koppineedi/Global-Certifications" className="primary-button">View All Certificates</ExternalLinkIcon>
           </div>
         </section>
 
