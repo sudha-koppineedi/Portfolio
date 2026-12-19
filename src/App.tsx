@@ -17,7 +17,7 @@ const CURRENT_YEAR = new Date().getFullYear()
 const links = {
   github: 'https://github.com/sudha-koppineedi',
   linkedin: 'https://www.linkedin.com/in/sudha-koppineedi/',
-  email: 'mailto:sudhakoppineedi77@gmail.com',
+  email: 'https://mail.google.com/mail/?view=cm&fs=1&to=sudhakoppineedi77%40gmail.com',
   codolio: 'https://codolio.com/profile/sudha_k',
 }
 
@@ -189,6 +189,24 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const [nameProgress, setNameProgress] = useState(0)
+
+  useEffect(() => {
+    let frame = 0
+    const updateNameProgress = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        setNameProgress(Math.min(window.scrollY / 260, 1))
+      })
+    }
+
+    updateNameProgress()
+    window.addEventListener('scroll', updateNameProgress, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', updateNameProgress)
+    }
+  }, [])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -217,6 +235,8 @@ function App() {
 
   return (
     <div className="app-shell">
+      <div className="smoke-layer smoke-layer-one" aria-hidden="true" />
+      <div className="smoke-layer smoke-layer-two" aria-hidden="true" />
       <nav className="navbar" aria-label="Primary navigation">
         <a className="brand" href="#home" onClick={closeMenu}>Sudha Rani K.</a>
         <button className="menu-button" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
@@ -233,7 +253,28 @@ function App() {
         <section id="home" className="hero-section">
           <div className="hero-content">
             <p className="hello reveal">HELLO, I'M</p>
-            <h1 className="reveal">Sudha Rani<br />Koppineedi</h1>
+            <h1 className="hero-name" aria-label="Sudha Rani Koppineedi">
+              <span
+                className="name-line name-first"
+                style={{
+                  transform: `translateX(${(1 - nameProgress) * -150}px)`,
+                  opacity: 0.88 + nameProgress * 0.12,
+                }}
+                aria-hidden="true"
+              >
+                Sudha Rani
+              </span>
+              <span
+                className="name-line name-last"
+                style={{
+                  transform: `translateX(${(1 - nameProgress) * 150}px)`,
+                  opacity: 0.88 + nameProgress * 0.12,
+                }}
+                aria-hidden="true"
+              >
+                Koppineedi
+              </span>
+            </h1>
             <p className="hero-title reveal">Computer Science Undergraduate</p>
             <p className="hero-bio reveal">
               "I'm a Computer Science undergraduate passionate about software development and building practical applications. I enjoy working across the full stack, exploring new technologies, and turning ideas into functional solutions."
@@ -241,15 +282,67 @@ function App() {
             <div className="socials reveal" aria-label="Social links">
               <ExternalLinkIcon href={links.linkedin} className="icon-link" ><LinkedInIcon /><span className="sr-only">LinkedIn</span></ExternalLinkIcon>
               <ExternalLinkIcon href={links.github} className="icon-link" ><GitHubIcon /><span className="sr-only">GitHub</span></ExternalLinkIcon>
-              <a href={links.email} className="icon-link" aria-label="Email"><Mail aria-hidden="true" /></a>
+              <a
+  href={links.email} target="_blank" rel="noopener noreferrer"
+  className="icon-link"
+  aria-label="Email"
+>
+  <Mail aria-hidden="true" />
+</a>
+              {/* <a href={links.email} className="icon-link" aria-label="Email"><Mail aria-hidden="true" /></a> */}
             </div>
             <ExternalLinkIcon href={RESUME_URL} className="primary-button resume-button">
               View Resume <ExternalLink size={17} aria-hidden="true" />
             </ExternalLinkIcon>
           </div>
+
+          <aside className="hero-visual reveal" aria-label="Developer technology highlights">
+            <div className="hero-orbit orbit-one" aria-hidden="true" />
+            <div className="hero-orbit orbit-two" aria-hidden="true" />
+            <div className="developer-panel">
+              <div className="panel-topbar">
+                <span /><span /><span />
+                <small>developer.ts</small>
+              </div>
+              <div className="panel-code" aria-hidden="true">
+                <p><span className="code-purple">const</span> developer = {'{'}</p>
+                <p className="code-indent">name: <span className="code-green">'Sudha'</span>,</p>
+                <p className="code-indent">focus: <span className="code-green">'Software Development'</span>,</p>
+                <p className="code-indent">learning: <span className="code-green">'Always'</span></p>
+                <p>{'}'}</p>
+                <p className="code-cursor">▍</p>
+              </div>
+            </div>
+            <span className="floating-tech tech-java">Java</span>
+            <span className="floating-tech tech-react">React</span>
+            <span className="floating-tech tech-python">Python</span>
+            <span className="floating-tech tech-ml">Machine Learning</span>
+          </aside>
         </section>
 
-        <section id="about" className="section">
+
+<section id="about" className="section">
+  <SectionHeading eyebrow="01 / INTRODUCTION" title="About Me" />
+
+  <div className="about-card reveal">
+    <p>
+      I'm a Computer Science and Engineering undergraduate at
+      <span> Aditya University</span>, graduating in 2028.
+    </p>
+    <p>
+      I enjoy building practical applications and exploring
+      <span> full-stack development</span>, with an interest in
+      creating software that solves real-world problems.
+    </p>
+    <p>
+      I'm always looking to improve my technical skills,
+      take on new challenges, and grow as a software engineer.
+    </p>
+  </div>
+</section>
+
+
+        {/* <section id="about" className="section">
           <SectionHeading eyebrow="01 / INTRODUCTION" title="About Me" />
           <div className="about-card reveal">
             <p>I'm currently pursuing my B.Tech in Computer Science and Engineering at <span>Aditya University</span>, with an expected graduation in 2028.</p>
@@ -257,7 +350,8 @@ function App() {
             <p>Through academic projects, independent development, and internship experience, I have worked with different programming languages, frameworks, databases, and development tools.</p>
             <p>I'm continuously learning, improving my problem-solving abilities, and looking forward to opportunities where I can contribute and grow as a software engineer.</p>
           </div>
-        </section>
+        </section> */}
+        
 
         <section id="skills" className="section">
           <SectionHeading eyebrow="02 / EXPERTISE" title="Technical Skills" />
@@ -334,7 +428,7 @@ function App() {
           <div className="achievement-grid">
             <article className="achievement-card reveal"><Award /><div><p className="achievement-date">January 2026 – March 2026</p><h3>Flipkart Girls Wanna Code (GWC 7.0) – Cohort Scholar</h3><p>Selected among the <strong>Top 200</strong> participants nationwide.</p></div></article>
             <article className="achievement-card reveal"><Award /><div><p className="achievement-date">December 2024 – Present</p><h3>Reliance Foundation Undergraduate Scholar</h3><p>Selected among <strong>5,000</strong> scholars from approximately <strong>100,000</strong> applicants nationwide.</p></div></article>
-            <article className="achievement-card reveal"><Award /><div><h3>Problem Solving</h3><p>Solved <strong>729+</strong> coding problems across LeetCode, GeeksforGeeks, and CodeChef.</p><p>LeetCode Rating: <strong>1,372</strong></p></div></article>
+            <article className="achievement-card reveal"><Award /><div><h3>Problem Solving</h3><p>Solved <strong>700+</strong> coding problems across LeetCode, GeeksforGeeks, and CodeChef.</p><p>LeetCode Rating: <strong>1,372</strong></p></div></article>
           </div>
 
           <div className="certifications">
@@ -353,7 +447,7 @@ function App() {
           <div className="contact-card reveal">
             <p>I'm interested in opportunities where I can contribute, learn, and grow as a software engineer. Recruiters, developers, and collaborators are welcome to connect.</p>
             <div className="contact-grid">
-              <a href={links.email}><Mail /><span><small>Email</small>sudhakoppineedi77@gmail.com</span></a>
+              <a href={links.email} target="_blank" rel="noopener noreferrer"><Mail /><span><small>Email</small>sudhakoppineedi77@gmail.com</span></a>
               <ExternalLinkIcon href={links.linkedin}><LinkedInIcon /><span><small>LinkedIn</small>sudha-koppineedi</span></ExternalLinkIcon>
               <ExternalLinkIcon href={links.github}><GitHubIcon /><span><small>GitHub</small>sudha-koppineedi</span></ExternalLinkIcon>
               <ExternalLinkIcon href={links.codolio}><ExternalLink /><span><small>Codolio</small>sudha_k</span></ExternalLinkIcon>
@@ -368,7 +462,7 @@ function App() {
         <div>
           <ExternalLinkIcon href={links.github}>GitHub</ExternalLinkIcon>
           <ExternalLinkIcon href={links.linkedin}>LinkedIn</ExternalLinkIcon>
-          <a href={links.email}>Email</a>
+          <a href={links.email} target="_blank" rel="noopener noreferrer">Email</a>
         </div>
       </footer>
     </div>
