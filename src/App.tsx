@@ -11,7 +11,7 @@ import {
 import './App.css'
 
 const RESUME_URL =
-  'https://drive.google.com/file/d/1ofWBxth1_5cypsJRh94DaeS_pz2fy6RZ/view?usp=sharing'
+  'https://drive.google.com/file/d/16BehrgCwtGhA-VXENc5cRVtOPdBOGzJp/view?usp=sharing'
 const CURRENT_YEAR = new Date().getFullYear()
 
 const links = {
